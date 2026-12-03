@@ -12,12 +12,12 @@ arg "<year>" help="Target year" {
 }
 arg "<day>" help="Target day"
 '''
-run = "uv run python main.py --year ${usage_year} init ${usage_day}"
+run = 'uv run python main.py --year "${usage_year?}" init "${usage_day?}"'
 
 [tasks.solve]
 description = "Solve for given day and part"
 usage = '''
-arg "<year>" help="Target year" {
+arg "<year>" help="Target year" default="2026" {
   choices "2024" "2025" "2026"
 }
 arg "<day>" help="Target day"
@@ -26,12 +26,12 @@ arg "<part>" help="Target part" {
 }
 flag "--input-file <input-file>" help="Input file to use" default="input.txt"
 '''
-run = "uv run python main.py --year ${usage_year} solve ${usage_day} ${usage_part} --input-file ${usage_input_file}"
+run = 'uv run python main.py --year "${usage_year?}" solve "${usage_day?}" "${usage_part?}" --input-file "${usage_input_file?}"'
 
 [tasks.submit]
 description = "Submit solution for given day and part"
 usage = '''
-arg "<year>" help="Target year" {
+arg "<year>" help="Target year" default="2026" {
   choices "2024" "2025" "2026"
 }
 arg "<day>" help="Target day"
@@ -39,4 +39,26 @@ arg "<part>" help="Target part" {
   choices "a" "b"
 }
 '''
-run = "uv run python main.py --year ${usage_year} submit ${usage_day} ${usage_part}"
+run = 'uv run python main.py --year "${usage_year?}" submit "${usage_day?}" "${usage_part?}"'
+
+[tasks.profile]
+description = "Profile solutions for given day"
+usage = '''
+arg "<year>" help="Target year" default="2026" {
+  choices "2024" "2025" "2026"
+}
+arg "<day>" help="Target day"
+flag "--run-count <run-count>" help="Number of times to run code" default="10"
+flag "--cut-off-time <cut-off-time>" help="Upper limit in seconds for total profiling time" default="30"
+flag "-o --output <output>" help="File name for output file" default="profiling.json"
+flag "-f --force-rerun" help="Rerun profiling even if results exist"
+'''
+run = '''
+force_rerun=""
+if [ "${usage_force_rerun:-false}" = "true" ]; then force_rerun="--force-rerun"; fi
+uv run python main.py --year "${usage_year?}" profile "${usage_day?}" \
+  --run-count "${usage_run_count?}" \
+  --cut-off-time "${usage_cut_off_time?}" \
+  --output "${usage_output?}" \
+  $force_rerun
+'''
