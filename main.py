@@ -1,10 +1,10 @@
-import os
 import sys
 from pathlib import Path
 
 import typer
 
 from cli.cli import cli
+from cli.utils.get_env import get_env
 
 app = typer.Typer(help="Advent of Code CLI", pretty_exceptions_show_locals=False)
 app.add_typer(cli, name="")
@@ -24,10 +24,7 @@ def main(
     year: int = typer.Option(2025, help="Advent of Code year", callback=validate_year_callback),
 ):
     """Advent of Code CLI"""
-    try:
-        session_token = os.environ["AOC_SESSION_TOKEN"]
-    except KeyError:
-        raise ValueError("environment variable 'AOC_SESSION_TOKEN' is not set")
+    session_token = get_env("AOC_SESSION_TOKEN")
     ctx.obj = {
         "year": year,
         "project_root": PROJECT_ROOT,
