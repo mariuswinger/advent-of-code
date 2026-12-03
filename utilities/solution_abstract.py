@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any
 
+from cli.utils.crypt import decrypt_file
 from cli.utils.file_client import FileClient
 from cli.utils.part import Part
 
@@ -12,6 +13,10 @@ class SolutionAbstract(ABC):
     raw_data: list[str]
 
     def __init__(self, input_file_path: Path):
+        if not input_file_path.exists():
+            print("no input file found, trying to create from encrypted input file...")
+            encrypted_input_file_path = input_file_path.with_name(f"{input_file_path.name}.ENCRYPTED")
+            decrypt_file(file_path=encrypted_input_file_path)
         self.raw_data = FileClient().read_lines(file_path=input_file_path)
         self._parse_input()
 

@@ -8,6 +8,7 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
+from cli.utils.crypt import encrypt_file
 from cli.utils.file_client import FileClient
 
 
@@ -51,3 +52,4 @@ class InitCommand(CommandBase):
         """Write input data to file."""
         input_file_path = self.solution_dir_path / "input.txt"
         FileClient().write(file_path=input_file_path, contents=input_data)
+        encrypt_file(file_path=input_file_path)
