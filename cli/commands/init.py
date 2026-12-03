@@ -1,4 +1,3 @@
-import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -9,6 +8,7 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
+from cli.utils.file_client import FileClient
 
 
 @dataclass
@@ -40,7 +40,7 @@ class InitCommand(CommandBase):
     def _copy_template(self) -> None:
         """Copy template files to new directory."""
         self.solution_dir_path.mkdir()
-        shutil.copy(self._context.template_file, self.solution_dir_path / "solution.py")
+        FileClient().copy(source=self._context.template_file, destination=self.solution_dir_path / "solution.py")
 
     def _post_request(self) -> Response:
         """Post request for getting input data."""
@@ -50,5 +50,4 @@ class InitCommand(CommandBase):
     def _export_input_data(self, input_data: str) -> None:
         """Write input data to file."""
         input_file_path = self.solution_dir_path / "input.txt"
-        with input_file_path.open("w") as file:
-            file.writelines(input_data)
+        FileClient().write(file_path=input_file_path, contents=input_data)

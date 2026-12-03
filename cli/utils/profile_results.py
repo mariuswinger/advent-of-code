@@ -6,6 +6,7 @@ from typing import Any, NamedTuple, Self
 import numpy as np
 
 from cli.utils.arguments.day import Day
+from cli.utils.file_client import FileClient
 from cli.utils.part import Part
 
 _prefix = {
@@ -83,13 +84,13 @@ class ProfileResults(NamedTuple):
     @classmethod
     def from_file(cls, file_path: Path) -> Self:
         """Create ProfileResults from file."""
-        with file_path.open("r") as file:
-            contents = json.loads(file.read())
+        file_contents = FileClient().read(file_path=file_path)
+        json_contents = json.loads(file_contents)
         try:
-            a_dict = contents["a"]
-            b_dict = contents["b"]
+            a_dict = json_contents["a"]
+            b_dict = json_contents["b"]
             return cls(
-                day=contents["day"],
+                day=json_contents["day"],
                 a=PartProfileResults(part=Part(a_dict["part"]), run_count=a_dict["runCount"], times=a_dict["times"]),
                 b=PartProfileResults(part=Part(b_dict["part"]), run_count=b_dict["runCount"], times=b_dict["times"]),
             )

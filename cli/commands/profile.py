@@ -8,6 +8,7 @@ from rich.table import Column, Table
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
+from cli.utils.file_client import FileClient
 from cli.utils.options.cut_off_time import CutOffTime
 from cli.utils.options.force_rerun import ForceRerun
 from cli.utils.options.output_file_name import OutputFileName
@@ -88,8 +89,7 @@ class ProfileCommand(CommandBase):
         """Write profile results to file."""
         print(f"writing results to '{self.output_file_path}' ...")
         self.output_file_path.unlink(missing_ok=True)
-        with self.output_file_path.open("w") as file:
-            file.write(results.to_json())
+        FileClient().write(file_path=self.output_file_path, contents=results.to_json())
 
     def _export_results_to_console(self, results: ProfileResults) -> None:
         """Print profile results to console."""

@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any
 
+from cli.utils.file_client import FileClient
 from cli.utils.part import Part
 
 
@@ -11,10 +12,7 @@ class SolutionAbstract(ABC):
     raw_data: list[str]
 
     def __init__(self, input_file_path: Path):
-        if not input_file_path.exists():
-            raise ValueError("could not find input file")
-        with input_file_path.open("r") as file:
-            self.raw_data = [line.strip("\r\n") for line in file.readlines()]
+        self.raw_data = FileClient().read_lines(file_path=input_file_path)
         self._parse_input()
 
     @abstractmethod
