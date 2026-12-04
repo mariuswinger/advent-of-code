@@ -22,14 +22,17 @@ class CommandBase:
         """Return path to the directory for the queried day."""
         return self._context.year_directory.get_solution_dir_path(day)
 
-    def get_solution_instance(self, day: Day, input_file_name: str) -> SolutionAbstract:
-        """Return requested solution class instance."""
+    def get_solution_class(self, day: Day) -> type[SolutionAbstract]:
+        """Return requested solution class."""
         solution_dir_path = self.get_solution_dir_path(day)
 
         try:
             solution_module = import_module(f"{solution_dir_path.name}.solution")
         except ModuleNotFoundError:
             raise ValueError(f"solution for day {day} does not exist yet") from None
-        solution_class = getattr(solution_module, "Solution")
+        return getattr(solution_module, "Solution")
 
-        return solution_class(solution_dir_path / input_file_name)
+    def get_solution_instance(self, day: Day, input_file_name: str) -> SolutionAbstract:
+        """Return requested solution class instance."""
+        solution_class = self.get_solution_class(day)
+        return solution_class(self.get_solution_dir_path(day) / input_file_name)
