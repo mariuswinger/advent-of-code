@@ -1,9 +1,12 @@
+from typing import Annotated
+
 import typer
 
 from cli.commands.init import InitCommand
 from cli.commands.profile import ProfileCommand
 from cli.commands.solve import SolveCommand
 from cli.commands.submit import SubmitCommand
+from cli.commands.test import TestCommand
 from cli.utils.arguments.day import Day
 from cli.utils.arguments.part import PartArg
 from cli.utils.context import ContextObject
@@ -35,6 +38,17 @@ def solve(ctx: typer.Context, day: Day, part: PartArg, input_file_name: InputFil
         SolveCommand(context=context, day=day, part=part.to_part(), input_file_name=input_file_name).run()
     except Exception as e:
         print(f"failed to solve: {e}")
+        raise typer.Exit(1)
+
+
+@cli.command()
+def test(ctx: typer.Context, day: Day, part: Annotated[PartArg | None, typer.Argument()] = None):
+    """Check the solution against the sample inputs and answers in `sample_input_answer_dict`."""
+    try:
+        context = ContextObject.from_context(ctx)
+        TestCommand(context=context, day=day, part=part.to_part() if part else None).run()
+    except Exception as e:
+        print(f"failed to test: {e}")
         raise typer.Exit(1)
 
 

@@ -1,16 +1,18 @@
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 from cli.utils.crypt import decrypt_file
 from cli.utils.file_client import FileClient
 from cli.utils.part import Part
+from cli.utils.testing import SampleInputAnswerDict
 
 
 class SolutionAbstract(ABC):
     """Abstract base class for each day of AoC."""
 
     raw_data: list[str]
+    sample_input_answer_dict: ClassVar[SampleInputAnswerDict] = {}
 
     def __init__(self, input_file_path: Path):
         if not input_file_path.exists():

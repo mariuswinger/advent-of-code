@@ -28,6 +28,19 @@ flag "--input-file <input-file>" help="Input file to use" default="input.txt"
 '''
 run = 'uv run python main.py --year "${usage_year?}" solve "${usage_day?}" "${usage_part?}" --input-file "${usage_input_file?}"'
 
+[tasks.test]
+description = "Check solution against sample inputs for given day"
+usage = '''
+arg "<year>" help="Target year" {
+  choices "2024" "2025" "2026"
+}
+arg "<day>" help="Target day"
+arg "[part]" help="Target part" {
+  choices "a" "b"
+}
+'''
+run = 'uv run python main.py --year "${usage_year?}" test "${usage_day?}" ${usage_part:+"$usage_part"}'
+
 [tasks.submit]
 description = "Submit solution for given day and part"
 usage = '''
