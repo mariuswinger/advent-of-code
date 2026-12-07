@@ -7,7 +7,7 @@ _.python.venv = ".venv"
 [tasks.init]
 description = "Init new directory for given day"
 usage = '''
-arg "<year>" help="Target year" {
+arg "<year>" help="Target year" default="2026" {
   choices "2024" "2025" "2026"
 }
 arg "<day>" help="Target day"
@@ -31,7 +31,7 @@ run = 'uv run python main.py --year "${usage_year?}" solve "${usage_day?}" "${us
 [tasks.test]
 description = "Check solution against sample inputs for given day"
 usage = '''
-arg "<year>" help="Target year" {
+arg "<year>" help="Target year" default="2026" {
   choices "2024" "2025" "2026"
 }
 arg "<day>" help="Target day"
