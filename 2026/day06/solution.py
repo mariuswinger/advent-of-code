@@ -1,0 +1,80 @@
+import numpy as np
+from day06.utils.light_grid import Edges, LightGrid
+
+from cli.utils.part import Part
+from utilities.solution_abstract import SolutionAbstract
+
+
+class Solution(SolutionAbstract):
+    raw_data: list[str]
+    # expected answers from sample inputs
+    sample_input_answer_dict = {
+        "sample_input.txt": {Part.A: 6, Part.B: None},
+        "sample_input_2.txt": {Part.A: 13, Part.B: None},
+    }
+    grid: LightGrid
+
+    def _parse_input(self):
+        """Parse input from self.raw_data."""
+        connections: dict[int, Edges] = {}
+        for line in self.raw_data:
+            split_line = line.split("-")
+            light_id = int(split_line[0])
+            connected_ids = set([int(x) for x in split_line[-1].split(",")])
+            if light_id in connections:
+                connections[light_id].add_edge(*connected_ids)
+            else:
+                connections[light_id] = Edges(edges=connected_ids)
+            for connected_id in connected_ids:
+                if connected_id in connections:
+                    connections[connected_id].add_edge(light_id)
+                else:
+                    connections[connected_id] = Edges(edges=set({light_id}))
+        self.grid = LightGrid(edge_map=connections)
+
+    def part_a(self) -> int:
+        """Solve part a.
+
+        NOTE: grid is square
+        NOTE: no diagonal connections, all orthogonal connections are connected
+        NOTE: ids not sequential
+        """
+        grid = self.grid.to_numpy_array()
+        middle_index = self.grid.side_length // 2
+        return grid[middle_index, middle_index]
+
+    def part_b(self) -> str:
+        """Solve part b.
+
+        NOTE: assumes (row, col), row increasing DOWN, col increasing RIGHT
+        NOTE: origin may be offset
+        """
+        CORRECT_COORDINATES = {
+            1: (47, 30),
+            2: (29, 59),
+            3: (56, 35),
+        }
+        DESIRED_LIGHT_ID = 2026
+        if not DESIRED_LIGHT_ID in self.grid.edge_map:
+            raise ValueError("desired light id not in map")
+        correct_coordinates = np.array([CORRECT_COORDINATES[1], CORRECT_COORDINATES[2], CORRECT_COORDINATES[3]])
+        correct_diff = np.diff(correct_coordinates, axis=0)
+
+        grid = self.grid.to_numpy_array()
+        coordinates = np.array([np.hstack(np.where(grid == i)) for i in CORRECT_COORDINATES])
+        if np.array_equal(np.abs(correct_diff[:, 0]), np.abs(np.diff(coordinates, axis=0)[:, 1])):
+            # transposed
+            grid = grid.T
+            coordinates = np.array([np.hstack(np.where(grid == i)) for i in CORRECT_COORDINATES])
+        if np.array_equal(correct_diff[:, 0], -np.diff(coordinates, axis=0)[:, 0]):
+            # axis 0 flipped
+            grid = np.flip(grid.copy(), axis=0)
+            coordinates = np.array([np.hstack(np.where(grid == i)) for i in CORRECT_COORDINATES])
+        if np.array_equal(correct_diff[:, 1], -np.diff(coordinates, axis=0)[:, 1]):
+            # axis 1 flipped
+            grid = np.flip(grid.copy(), axis=1)
+            coordinates = np.array([np.hstack(np.where(grid == i)) for i in CORRECT_COORDINATES])
+
+        offsets = correct_coordinates[0] - coordinates[0]
+        desired_coordinates = offsets + np.hstack(np.where(grid == DESIRED_LIGHT_ID))
+        return ",".join(map(str, desired_coordinates))
