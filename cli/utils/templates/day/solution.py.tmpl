@@ -1,8 +1,17 @@
+from ${day_module}.utils.input_arguments import InputArgumentsA, InputArgumentsB
+
 from utilities.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):
+    """AoC ${year}, day ${day}: https://adventofcode.com/${year}/day/${day}"""
+
     raw_data: list[str]
+
+    # additional input arguments
+    input_arguments_a: InputArgumentsA = InputArgumentsA()
+    input_arguments_b: InputArgumentsB = InputArgumentsB()
+
     # expected answers from sample inputs
     sample_input_answer_dict = {
         # "sample_input.txt": {Part.A: None, Part.B: None},

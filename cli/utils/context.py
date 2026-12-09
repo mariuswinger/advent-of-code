@@ -23,6 +23,11 @@ class ContextObject:
         """Return path to template solution."""
         return self.project_root / "cli/utils/solution_template.py"
 
+    @property
+    def day_template_directory(self) -> Path:
+        """Return path to day template directory."""
+        return self.project_root / "cli/utils/templates/day"
+
     @classmethod
     def from_context(cls, ctx: typer.Context) -> Self:
         """Create from typer.Context."""
