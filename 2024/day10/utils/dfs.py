@@ -2,22 +2,22 @@ from copy import deepcopy
 
 import numpy as np
 
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
 
 class DepthFirstSearch:
     values: np.ndarray
-    graph: dict[Index2D, list[Index2D]]
+    graph: dict[IndexInt2D, list[IndexInt2D]]
     remember_visited: bool
-    visited: set[Index2D]
-    path: list[Index2D]
-    splits: dict[Index2D, list[Index2D]]
+    visited: set[IndexInt2D]
+    path: list[IndexInt2D]
+    splits: dict[IndexInt2D, list[IndexInt2D]]
     top_count: int
 
     def __init__(
         self,
         values: np.ndarray,
-        graph: dict[Index2D, list[Index2D]],
+        graph: dict[IndexInt2D, list[IndexInt2D]],
         remember_visited: bool = True,
     ):
         self.values = values
@@ -28,7 +28,7 @@ class DepthFirstSearch:
         self.splits = {}
         self.top_count = 0
 
-    def _main_loop(self, node: Index2D) -> None:
+    def _main_loop(self, node: IndexInt2D) -> None:
         if self.remember_visited:
             if node in self.visited:
                 return
@@ -47,6 +47,6 @@ class DepthFirstSearch:
         for neighbour in neighbours:
             self._main_loop(node=neighbour)
 
-    def run(self, start: Index2D) -> None:
+    def run(self, start: IndexInt2D) -> None:
         """Run depth first search from the given start."""
         self._main_loop(node=start)

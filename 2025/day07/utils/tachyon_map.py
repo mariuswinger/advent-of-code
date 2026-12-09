@@ -4,13 +4,13 @@ from dataclasses import dataclass
 import numpy as np
 
 from utilities.map_base import Map2DBase
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
 
 @dataclass
 class TachyonMap(Map2DBase):
     is_splitter: np.ndarray
-    start: Index2D
+    start: IndexInt2D
 
     @classmethod
     def create(cls, map_list: list[list[str]]):
@@ -38,7 +38,7 @@ class TachyonMap(Map2DBase):
             current_row_beam = list(next_row_beam)
         return split_count
 
-    def get_children(self, current_position: Index2D) -> tuple[Index2D, Index2D] | None:
+    def get_children(self, current_position: IndexInt2D) -> tuple[IndexInt2D, IndexInt2D] | None:
         try:
             # relative index from current position height
             splitter_depth = np.where(self.is_splitter[current_position[0] + 1 :, current_position[1]])[0][0]

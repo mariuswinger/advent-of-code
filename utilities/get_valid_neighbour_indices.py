@@ -1,7 +1,7 @@
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
 
-def get_valid_neighbour_indices(row: int, col: int, max_row: int, max_col: int) -> set[Index2D]:
+def get_valid_neighbour_indices(row: int, col: int, max_row: int, max_col: int) -> set[IndexInt2D]:
     """Return neighbouring indices.
 
     Note: Does not include diagonal neighbours.

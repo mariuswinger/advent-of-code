@@ -1,16 +1,16 @@
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
 
-def run_dfs(start: Index2D, plant_graph: dict[Index2D, set[Index2D]]) -> set[Index2D]:
+def run_dfs(start: IndexInt2D, plant_graph: dict[IndexInt2D, set[IndexInt2D]]) -> set[IndexInt2D]:
     region = set()
     _dfs_main_loop(current_node=start, region=region, graph=plant_graph)
     return region
 
 
 def _dfs_main_loop(
-    current_node: Index2D,
-    region: set[Index2D],
-    graph: dict[Index2D, set[Index2D]],
+    current_node: IndexInt2D,
+    region: set[IndexInt2D],
+    graph: dict[IndexInt2D, set[IndexInt2D]],
 ):
     if current_node in region:
         return

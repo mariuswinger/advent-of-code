@@ -4,9 +4,9 @@ import numpy as np
 
 from day10.utils.dfs import DepthFirstSearch
 from utilities.map_base import Map2DBase
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
-type TrailGraph = dict[Index2D, list[Index2D]]
+type TrailGraph = dict[IndexInt2D, list[IndexInt2D]]
 
 
 @dataclass
@@ -17,8 +17,8 @@ class HeightMap(Map2DBase):
         map_base = Map2DBase.from_list(map_list, dtype=np.dtype(np.int32))
         return cls(values=map_base.values)
 
-    def get_start_indices(self) -> list[Index2D]:
-        """Return start indices as list of Index2D type."""
+    def get_start_indices(self) -> list[IndexInt2D]:
+        """Return start indices as list of IndexInt2D type."""
         start_indices = self.get_indices(self.values == 0)
         return [(int(i[0]), int(i[1])) for i in start_indices]
 
@@ -30,7 +30,7 @@ class HeightMap(Map2DBase):
                 graph[(i, j)] = self._get_neighbour_indices(i, j)
         return graph
 
-    def _get_neighbour_indices(self, i: int, j: int, diff: int = 1) -> list[Index2D]:
+    def _get_neighbour_indices(self, i: int, j: int, diff: int = 1) -> list[IndexInt2D]:
         height = self.values[i, j]
         valid_next = []
         if self.is_position_inside_map(i - 1, j):
@@ -47,7 +47,7 @@ class HeightMap(Map2DBase):
                 valid_next.append((i, j + 1))
         return valid_next
 
-    def get_trailhead_score(self, trail_graph: TrailGraph, start_index: Index2D) -> int:
+    def get_trailhead_score(self, trail_graph: TrailGraph, start_index: IndexInt2D) -> int:
         """Return trailhead score for a given start index.
 
         The trailhead score is defined as the number of different tops that can be reached
@@ -57,7 +57,7 @@ class HeightMap(Map2DBase):
         dfs.run(start=start_index)
         return dfs.top_count
 
-    def get_trailhead_rating(self, trail_graph: TrailGraph, start_index: Index2D) -> int:
+    def get_trailhead_rating(self, trail_graph: TrailGraph, start_index: IndexInt2D) -> int:
         """Return trailhead score for a given start index.
 
         The trailhead rating is defined as the number of unique trails starting at the given position.

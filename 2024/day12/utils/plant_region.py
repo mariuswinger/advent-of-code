@@ -4,16 +4,16 @@ import numpy as np
 
 from utilities.direction import Direction
 from utilities.map_base import Map2DBase
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
 
 @dataclass
 class PlantRegionMask(Map2DBase):
     plant_type: str
-    indices: set[Index2D]
+    indices: set[IndexInt2D]
 
     @classmethod
-    def create(cls, indices: set[Index2D], shape: tuple[int, int], plant_type: str):
+    def create(cls, indices: set[IndexInt2D], shape: tuple[int, int], plant_type: str):
         """Create a PlantRegionMask instance from indices."""
         index_array = np.array(list(indices))
         region_mask = np.zeros(shape, dtype=bool)
@@ -74,7 +74,7 @@ class PlantRegionMask(Map2DBase):
         return self.get_area() * self.get_side_count()
 
 
-def _get_faces(border_map: Map2DBase, unpadded_indices: set[Index2D]) -> dict[Direction, np.ndarray]:
+def _get_faces(border_map: Map2DBase, unpadded_indices: set[IndexInt2D]) -> dict[Direction, np.ndarray]:
     faces = {Direction.NORTH: [], Direction.EAST: [], Direction.SOUTH: [], Direction.WEST: []}
     # unpadded indices are offset by 1 to fit border map:
     for i, j in np.array(list(unpadded_indices)) + 1:

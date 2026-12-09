@@ -3,7 +3,7 @@ from typing import Any
 
 import numpy as np
 
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
 
 @dataclass
@@ -45,7 +45,7 @@ class Map2DBase:
         """Return Nx2 array of indices where mask is True."""
         return np.stack(np.where(mask), axis=-1)
 
-    def get_neighbour_indices(self, row: int, col: int) -> set[Index2D]:
+    def get_neighbour_indices(self, row: int, col: int) -> set[IndexInt2D]:
         """Return neighbouring indices.
 
         Note: Does not include diagonal neighbours.

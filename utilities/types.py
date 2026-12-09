@@ -1,1 +1,3 @@
-type Index2D = tuple[int, int]
+type Index2D[T] = tuple[T, T]
+
+type IndexInt2D = Index2D[int]

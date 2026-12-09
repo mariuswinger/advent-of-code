@@ -5,17 +5,17 @@ import numpy as np
 from rich.progress import track
 
 from utilities.map_base import Map2DBase
-from utilities.types import Index2D
+from utilities.types import IndexInt2D
 
 
 @dataclass
 class TileMap(Map2DBase):
-    red_tile_indices: list[Index2D]
+    red_tile_indices: list[IndexInt2D]
     is_red_tile: np.ndarray
     is_green_tile: np.ndarray
 
     @classmethod
-    def create_from_red_tile_indices(cls, red_tile_indices: list[Index2D]) -> Self:
+    def create_from_red_tile_indices(cls, red_tile_indices: list[IndexInt2D]) -> Self:
         """Create a Map instance from 2d indices."""
         red_tile_indices_array = np.array(red_tile_indices)
         height, width = red_tile_indices_array.max(axis=0) + 2
