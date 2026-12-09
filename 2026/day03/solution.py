@@ -1,4 +1,5 @@
 import numpy as np
+from day03.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day03.utils.tree_index import TreeIndex
 from day03.utils.tree_map import TreeMap
 
@@ -6,6 +7,17 @@ from utilities.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):
+    raw_data: list[str]
+
+    # additional input arguments
+    input_arguments_a: InputArgumentsA = InputArgumentsA(min_square_side_length=2)
+    input_arguments_b: InputArgumentsB = InputArgumentsB(min_square_side_length=2)
+
+    # expected answers from sample inputs
+    sample_input_answer_dict = {
+        # "sample_input.txt": {Part.A: None, Part.B: None},
+    }
+
     map: TreeMap
 
     def _parse_input(self):
@@ -19,13 +31,14 @@ class Solution(SolutionAbstract):
         """Solve part a."""
         # approach: find next candidate corner from array of trees
         tree_indices = np.stack(np.where(self.map.is_tree), axis=-1)
-        min_square_side_length = 2
 
         square_count = 0
         for tree_index in tree_indices:
             start_corner = TreeIndex(*tree_index)
             # can we fit any squares from the start_corner?
-            if not self.map.is_square_inside_map(corner_1=start_corner, square_size=min_square_side_length):
+            if not self.map.is_square_inside_map(
+                corner_1=start_corner, square_size=self.input_arguments_a.min_square_side_length
+            ):
                 continue
 
             # search for possible second corners along columns for starting row:
@@ -45,13 +58,14 @@ class Solution(SolutionAbstract):
         """Solve part b."""
         # approach: find next candidate corner from array of trees
         tree_indices = np.stack(np.where(self.map.is_tree), axis=-1)
-        min_square_side_length = 2
 
         square_count = 0
         for tree_index in tree_indices:
             start_corner = TreeIndex(*tree_index)
             # can we fit any squares from the start_corner?
-            if not self.map.is_square_inside_map(corner_1=start_corner, square_size=min_square_side_length):
+            if not self.map.is_square_inside_map(
+                corner_1=start_corner, square_size=self.input_arguments_b.min_square_side_length
+            ):
                 continue
 
             # search for potential second corners

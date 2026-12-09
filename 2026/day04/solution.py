@@ -1,4 +1,5 @@
 from day04.utils.barcode import Barcode
+from day04.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
 from cli.utils.part import Part
 from utilities.solution_abstract import SolutionAbstract
@@ -6,6 +7,11 @@ from utilities.solution_abstract import SolutionAbstract
 
 class Solution(SolutionAbstract):
     raw_data: list[str]
+
+    # additional input arguments
+    input_arguments_a: InputArgumentsA = InputArgumentsA()
+    input_arguments_b: InputArgumentsB = InputArgumentsB()
+
     # expected answers from sample inputs
     sample_input_answer_dict = {
         "sample_input.txt": {Part.A: 16, Part.B: None},

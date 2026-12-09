@@ -1,11 +1,23 @@
 from collections import defaultdict
 
 import numpy as np
+from day01.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
 from utilities.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):
+    raw_data: list[str]
+
+    # additional input arguments
+    input_arguments_a: InputArgumentsA = InputArgumentsA(count=3)
+    input_arguments_b: InputArgumentsB = InputArgumentsB(count=3)
+
+    # expected answers from sample inputs
+    sample_input_answer_dict = {
+        # "sample_input.txt": {Part.A: None, Part.B: None},
+    }
+
     id_list: list[int]
 
     def _parse_input(self) -> None:
@@ -26,7 +38,7 @@ class Solution(SolutionAbstract):
         collapsed_count = []
         for count, ids in id_count.items():
             collapsed_count.extend(ids)
-        return int(np.prod(collapsed_count[-3:]))
+        return int(np.prod(collapsed_count[-self.input_arguments_a.count :]))
 
     def part_b(self) -> int:
         """Solve part b."""
@@ -42,4 +54,4 @@ class Solution(SolutionAbstract):
         collapsed_count = []
         for count, ids in id_count.items():
             collapsed_count.extend(ids)
-        return int(np.prod(collapsed_count[:3]))
+        return int(np.prod(collapsed_count[: self.input_arguments_b.count]))

@@ -1,77 +1,52 @@
 from collections import defaultdict
-from enum import IntEnum
 from itertools import pairwise
 
-import numpy as np
+from day02.utils.input_arguments import InputArgumentsA, InputArgumentsB
+from day02.utils.waypoint import WaypointOrder, get_distance_array
 
 from utilities.solution_abstract import SolutionAbstract
 
 
-class WaypointOrder(IntEnum):
-    RED = 0
-    ORANGE = 1
-    YELLOW = 2
-    GREEN = 3
-    BLUE = 4
-    VIOLET = 5
-
-
-_RED_DISTANCES = np.array([6, 1, 2, 3, 4, 5])
-distance_array = np.array(
-    [
-        _RED_DISTANCES,
-        np.roll(_RED_DISTANCES, 1),
-        np.roll(_RED_DISTANCES, 2),
-        np.roll(_RED_DISTANCES, 3),
-        np.roll(_RED_DISTANCES, 4),
-        np.roll(_RED_DISTANCES, 5),
-    ]
-)
-
-
-def _waypoint_order_from_char(char: str) -> WaypointOrder:
-    match char:
-        case "r":
-            return WaypointOrder.RED
-        case "o":
-            return WaypointOrder.ORANGE
-        case "y":
-            return WaypointOrder.YELLOW
-        case "g":
-            return WaypointOrder.GREEN
-        case "b":
-            return WaypointOrder.BLUE
-        case "v":
-            return WaypointOrder.VIOLET
-        case _:
-            raise ValueError("invalid character")
-
-
 class Solution(SolutionAbstract):
+    raw_data: list[str]
+
+    # additional input arguments
+    input_arguments_a: InputArgumentsA = InputArgumentsA(starting_waypoint=WaypointOrder.RED)
+    input_arguments_b: InputArgumentsB = InputArgumentsB(starting_waypoint=WaypointOrder.RED)
+
+    # expected answers from sample inputs
+    sample_input_answer_dict = {
+        # "sample_input.txt": {Part.A: None, Part.B: None},
+    }
+
     program: list[WaypointOrder]
 
     def _parse_input(self):
         """Parse input from self.raw_data."""
-        program = [WaypointOrder.RED]
-        for c in self.raw_data[0]:
-            program.append(_waypoint_order_from_char(c))
+        program = []
+        for char in self.raw_data[0]:
+            program.append(WaypointOrder.from_character(char))
         self.program = program
 
     def part_a(self) -> int:
         """Solve part a."""
+        program = [self.input_arguments_a.starting_waypoint, *self.program]
+        distance_array = get_distance_array()
         travel_distance = 0
-        for start, stop in pairwise(self.program):
+        for start, stop in pairwise(program):
             travel_distance += distance_array[start.value, stop.value]
         return travel_distance
 
     def part_b(self) -> int:
         """Solve part b."""
-        current = self.program[0]
+        program = [self.input_arguments_a.starting_waypoint, *self.program]
+        current = program[0]
         waypoint_count = defaultdict(int)
-        for w in self.program[1:]:
+        for w in self.program:
             waypoint_count[w] += 1
         available_waypoints = list(waypoint_count.keys())
 
+        distance_array = get_distance_array()
         total_distance = 0
         while available_waypoints:
             greatest_distance = 0

@@ -9,6 +9,7 @@ from day05.utils.button import (
     ReplaceButton,
 )
 from day05.utils.button_presses import ButtonPresses
+from day05.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
 from cli.utils.part import Part
 from utilities.solution_abstract import SolutionAbstract
@@ -16,10 +17,16 @@ from utilities.solution_abstract import SolutionAbstract
 
 class Solution(SolutionAbstract):
     raw_data: list[str]
+
+    # additional input arguments
+    input_arguments_a: InputArgumentsA = InputArgumentsA(max_button_presses=3)
+    input_arguments_b: InputArgumentsB = InputArgumentsB(max_button_presses=10**6, max_display_digits=4)
+
     # expected answers from sample inputs
     sample_input_answer_dict = {
         "sample_input.txt": {Part.A: 4268, Part.B: 35332647},
     }
+
     buttons: list[Button]
 
     def _parse_input(self):
@@ -45,7 +52,7 @@ class Solution(SolutionAbstract):
     def part_a(self) -> int:
         """Solve part a."""
         button_presses = [ButtonPresses.default()]
-        for _ in range(3):
+        for _ in range(self.input_arguments_a.max_button_presses):
             button_presses.append(button_presses[-1].add_button_press(*self.buttons))
 
         return int(np.sum(button_presses[-1].reachable_values))
@@ -56,7 +63,7 @@ class Solution(SolutionAbstract):
         added_values = 1
         while added_values != 0:
             current = button_presses[-1]
-            new = current.add_button_press(*self.buttons)
+            new = current.add_button_press(*self.buttons, max_display_length=self.input_arguments_b.max_display_digits)
             button_presses.append(new)
             added_values = len(new.reachable_values) - len(current.reachable_values)
 

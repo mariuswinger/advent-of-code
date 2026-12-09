@@ -25,14 +25,14 @@ class ButtonPresses:
         """Return reachable numbers."""
         return list(self._value_map)
 
-    def add_button_press(self, *buttons: Button) -> ButtonPresses:
+    def add_button_press(self, *buttons: Button, max_display_length: int = 4) -> ButtonPresses:
         """Add entries from new button presses."""
         updated_values = {**self._value_map}
         for current, previous_buttons in self._value_map.items():
             if len(previous_buttons) > self.instruction_length + 1:
                 continue
             for button in buttons:
-                new_value = button.apply(current=current)
+                new_value = button.apply(current=current, max_display_length=max_display_length)
                 if new_value in self._value_map:
                     continue
                 updated_values[new_value] = [*previous_buttons, button]
