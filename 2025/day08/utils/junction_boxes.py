@@ -11,7 +11,7 @@ from utilities.graph import Graph
 class JunctionBoxes:
     points: np.ndarray
     distances: np.ndarray
-    circuits: list[Graph] = field(default_factory=list)
+    circuits: list[Graph[int]] = field(default_factory=list)
 
     @property
     def circuit_lengths(self) -> list[int]:
@@ -64,5 +64,5 @@ class JunctionBoxes:
             return self
 
         # None exist: create new
-        self.circuits.append(Graph().add_edge(edge))
+        self.circuits.append(Graph[int]().add_edge(edge))
         return self
