@@ -3,11 +3,11 @@ from pathlib import Path
 
 from cli.utils.part import Part
 
-SampleInputAnswerDict = dict[str, dict[Part, int | None]]
+SampleInputAnswerDict = dict[str, dict[Part, int | str | None]]
 
 
 class TestData:
-    entries: dict[Path, dict[Part, int | None]]
+    entries: dict[Path, dict[Part, int | str | None]]
 
     def __init__(self, sample_input_answer_dict: SampleInputAnswerDict, solution_dir_path: Path) -> None:
         if not sample_input_answer_dict:
