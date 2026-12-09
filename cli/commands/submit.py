@@ -38,7 +38,7 @@ class SubmitCommand(CommandBase):
         parsed_response = self._parse_response(response.text)
         print(f"response from AoC: {parsed_response}")
 
-    def _post_request(self, answer: int) -> Response:
+    def _post_request(self, answer: int | str) -> Response:
         """Post results to AoC."""
         url = f"https://adventofcode.com/{self.year}/day/{self.day}/answer"
         data = {"level": str(self.part), "answer": str(answer)}
@@ -60,9 +60,10 @@ class SubmitCommand(CommandBase):
 
         if "That's the right answer!" in output.text:
             return f"[green]{output.text}[/green]"
-        elif "You don't seem to be solving the right level." in output.text:
-            return f"[yellow]{output.text}[/yellow]"
-        elif "You gave an answer too recently" in output.text:
+        elif (
+            "You don't seem to be solving the right level." in output.text
+            or "You gave an answer too recently" in output.text
+        ):
             return f"[yellow]{output.text}[/yellow]"
         else:
             return f"[red]{output.text}[/red]"

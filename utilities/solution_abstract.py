@@ -27,14 +27,14 @@ class SolutionAbstract(ABC):
         pass
 
     @abstractmethod
-    def part_a(self) -> Any:
+    def part_a(self) -> int | str:
         pass
 
     @abstractmethod
-    def part_b(self) -> Any:
+    def part_b(self) -> int | str:
         pass
 
-    def solve(self, part: Part) -> int:
+    def solve(self, part: Part) -> int | str:
         """Return solution for the given part."""
         if part == Part.A:
             return self.part_a()
