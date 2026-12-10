@@ -7,17 +7,11 @@ from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
 from utilities.solution.part import Part
-from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class SubmitCommand(CommandBase):
     day: Day
     part: Part
-
-    @property
-    def solution_instance(self) -> SolutionAbstract:
-        """Return solution instance."""
-        return self.get_solution_instance(day=self.day, input_file_name="input.txt")
 
     def __init__(self, context: ContextObject, day: Day, part: Part):
         super().__init__(context=context)
@@ -27,8 +21,9 @@ class SubmitCommand(CommandBase):
     def run(self) -> None:
         """Submit solution of given part to AoC."""
         print(f"AoC-{self.year}, day {self.day}, part {self.part}")
+        solution_instance = self.get_solution_instance(day=self.day)
         print("computing answer value ...")
-        answer = self.solution_instance.solve(self.part)
+        answer = solution_instance.solve(self.part)
 
         print(f"submitting answer value '{answer}' ...")
         response = self._post_request(answer)

@@ -45,7 +45,7 @@ class TestCommand(CommandBase):
 
     def _test_sample(self, sample: Sample) -> int:
         file_label = sample.get_name_label(truncation_length=self._file_name_truncation_length)
-        if sample.has_no_expected_answers is None:
+        if sample.has_no_expected_answers:
             print(f"{file_label} [yellow]- skipped, no expected answer[/yellow]")
             return 0
 

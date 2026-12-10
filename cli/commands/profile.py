@@ -8,14 +8,12 @@ from rich.table import Column, Table
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from utilities.repository.client.file_client import FileClient
 from cli.utils.options.cut_off_time import CutOffTime
 from cli.utils.options.force_rerun import ForceRerun
 from cli.utils.options.output_file_name import OutputFileName
 from cli.utils.options.run_count import RunCount
-from utilities.solution.part import Part
 from cli.utils.profile_results import PartProfileResults, ProfileResults
-from utilities.solution.solution_abstract import SolutionAbstract
+from utilities.solution.part import Part
 
 
 class ProfileCommand(CommandBase):
@@ -25,7 +23,6 @@ class ProfileCommand(CommandBase):
     output_file_name: OutputFileName
     force_rerun: ForceRerun
     solution_dir_path: Path
-    solution_instance: SolutionAbstract
 
     def __init__(
         self,
@@ -43,7 +40,6 @@ class ProfileCommand(CommandBase):
         self.output_file_name = output_file_name
         self.force_rerun = force_rerun
         self.solution_dir_path = self.get_solution_dir_path(self.day)
-        self.solution_instance = self.get_solution_instance(self.day, input_file_name="input.txt")
 
     @property
     def output_file_path(self) -> Path:
@@ -69,10 +65,12 @@ class ProfileCommand(CommandBase):
 
     def _profile_solution(self, part: Part) -> PartProfileResults:
         """Run solution to get profile timings."""
+        solution_instance = self.get_solution_instance(self.day)
+
         times = []
         for i in range(self.run_count):
             start = timer()
-            self.solution_instance.solve(part)
+            solution_instance.solve(part)
             end = timer()
             times.append(end - start)
 
@@ -89,7 +87,7 @@ class ProfileCommand(CommandBase):
         """Write profile results to file."""
         print(f"writing results to '{self.output_file_path}' ...")
         self.output_file_path.unlink(missing_ok=True)
-        FileClient().write(file_path=self.output_file_path, contents=results.to_json())
+        self.file_client.write(file_path=self.output_file_path, contents=results.to_json())
 
     def _export_results_to_console(self, results: ProfileResults) -> None:
         """Print profile results to console."""
