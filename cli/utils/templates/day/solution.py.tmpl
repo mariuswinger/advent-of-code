@@ -1,5 +1,7 @@
 from ${day_module}.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
+from cli.utils.part import Part
+from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 
@@ -13,9 +15,9 @@ class Solution(SolutionAbstract):
     input_arguments_b: InputArgumentsB = InputArgumentsB()
 
     # expected answers from sample inputs
-    sample_input_answer_dict = {
-        # "sample_input.txt": {Part.A: None, Part.B: None},
-    }
+    samples = [
+        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=None),
+    ]
 
     def _parse_input(self):
         """Parse input from self.raw_data."""

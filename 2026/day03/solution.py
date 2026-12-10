@@ -3,6 +3,8 @@ from day03.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day03.utils.tree_index import TreeIndex
 from day03.utils.tree_map import TreeMap
 
+from cli.utils.part import Part
+from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 
@@ -14,9 +16,38 @@ class Solution(SolutionAbstract):
     input_arguments_b: InputArgumentsB = InputArgumentsB(min_square_side_length=2)
 
     # expected answers from sample inputs
-    sample_input_answer_dict = {
-        # "sample_input.txt": {Part.A: None, Part.B: None},
-    }
+    samples = [
+        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=1),
+        Sample(input_file_name="sample_input.txt", part=Part.B, expected_answer=1),
+        Sample(input_file_name="sample_input_2.txt", part=Part.A, expected_answer=1),
+        Sample(input_file_name="sample_input_2.txt", part=Part.B, expected_answer=1),
+        Sample(input_file_name="sample_input_3.txt", part=Part.A, expected_answer=1),
+        Sample(input_file_name="sample_input_3.txt", part=Part.B, expected_answer=1),
+        Sample(input_file_name="sample_input_4.txt", part=Part.A, expected_answer=1),
+        Sample(input_file_name="sample_input_5.txt", part=Part.A, expected_answer=2),
+        Sample(input_file_name="sample_input_5.txt", part=Part.B, expected_answer=2),
+        Sample(input_file_name="sample_input_6.txt", part=Part.A, expected_answer=2),
+        Sample(input_file_name="sample_input_6.txt", part=Part.B, expected_answer=2),
+        Sample(input_file_name="sample_input_7.txt", part=Part.A, expected_answer=2),
+        Sample(input_file_name="sample_input_7.txt", part=Part.B, expected_answer=4),
+        Sample(input_file_name="sample_input_8.txt", part=Part.A, expected_answer=2),
+        Sample(input_file_name="sample_input_8.txt", part=Part.B, expected_answer=3),
+        Sample(input_file_name="sample_input_9.txt", part=Part.A, expected_answer=5),
+        Sample(input_file_name="sample_input_9.txt", part=Part.B, expected_answer=6),
+        Sample(input_file_name="sample_input_10.txt", part=Part.A, expected_answer=30),
+        Sample(input_file_name="sample_input_11.txt", part=Part.A, expected_answer=0),
+        Sample(input_file_name="sample_input_11.txt", part=Part.B, expected_answer=1),
+        Sample(input_file_name="sample_input_12.txt", part=Part.A, expected_answer=0),
+        Sample(input_file_name="sample_input_12.txt", part=Part.B, expected_answer=1),
+        Sample(input_file_name="sample_input_13.txt", part=Part.A, expected_answer=0),
+        Sample(input_file_name="sample_input_13.txt", part=Part.B, expected_answer=1),
+        Sample(input_file_name="sample_input_14.txt", part=Part.A, expected_answer=5),
+        Sample(input_file_name="sample_input_14.txt", part=Part.B, expected_answer=6),
+        Sample(input_file_name="sample_input_15.txt", part=Part.A, expected_answer=0),
+        Sample(input_file_name="sample_input_15.txt", part=Part.B, expected_answer=6),
+        Sample(input_file_name="sample_input_16.txt", part=Part.B, expected_answer=5),
+        Sample(input_file_name="sample_input_17.txt", part=Part.B, expected_answer=196),
+    ]
 
     map: TreeMap
 

@@ -3,6 +3,7 @@ from day06.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day06.utils.light_grid import Edges, LightGrid
 
 from cli.utils.part import Part
+from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 
@@ -21,10 +22,36 @@ class Solution(SolutionAbstract):
     )
 
     # expected answers from sample inputs
-    sample_input_answer_dict = {
-        "sample_input.txt": {Part.A: 6, Part.B: None},
-        "sample_input_2.txt": {Part.A: 13, Part.B: None},
-    }
+    samples = [
+        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=6),
+        Sample(
+            input_file_name="sample_input.txt",
+            part=Part.B,
+            expected_answer="12,22",
+            arguments=InputArgumentsB(
+                correct_coordinate_map={
+                    1: (11, 20),
+                    2: (10, 22),
+                    3: (12, 20),
+                },
+                desired_light_id=7,
+            ),
+        ),
+        Sample(input_file_name="sample_input_2.txt", part=Part.A, expected_answer=13),
+        Sample(
+            input_file_name="sample_input_2.txt",
+            part=Part.B,
+            expected_answer="10,14",
+            arguments=InputArgumentsB(
+                correct_coordinate_map={
+                    1: (7, 15),
+                    2: (11, 16),
+                    3: (10, 17),
+                },
+                desired_light_id=12,
+            ),
+        ),
+    ]
 
     grid: LightGrid
 

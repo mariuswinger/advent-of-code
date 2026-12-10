@@ -12,6 +12,7 @@ from day05.utils.button_presses import ButtonPresses
 from day05.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
 from cli.utils.part import Part
+from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 
@@ -23,9 +24,10 @@ class Solution(SolutionAbstract):
     input_arguments_b: InputArgumentsB = InputArgumentsB(max_button_presses=10**6, max_display_digits=4)
 
     # expected answers from sample inputs
-    sample_input_answer_dict = {
-        "sample_input.txt": {Part.A: 4268, Part.B: 35332647},
-    }
+    samples = [
+        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=4268),
+        Sample(input_file_name="sample_input.txt", part=Part.B, expected_answer=35332647),
+    ]
 
     buttons: list[Button]
 
