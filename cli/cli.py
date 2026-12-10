@@ -20,7 +20,10 @@ cli = typer.Typer(help="CLI for AoC", no_args_is_help=True)
 
 
 @cli.command()
-def init(ctx: typer.Context, day: Day):
+def init(
+    ctx: typer.Context,
+    day: Day,
+):
     """Initialize new directory for solving the queried day."""
     try:
         context = ContextObject.from_context(ctx)
@@ -31,29 +34,47 @@ def init(ctx: typer.Context, day: Day):
 
 
 @cli.command()
-def solve(ctx: typer.Context, day: Day, part: PartArg, input_file_name: InputFileName = "input.txt"):
+def solve(
+    ctx: typer.Context,
+    day: Day,
+    part: PartArg,
+):
     """Return answer to the requested part with the given input choice."""
     try:
         context = ContextObject.from_context(ctx)
-        SolveCommand(context=context, day=day, part=part.to_part(), input_file_name=input_file_name).run()
+        SolveCommand(context=context, day=day, part=part.to_part()).run()
     except Exception as e:
         print(f"failed to solve: {e}")
         raise typer.Exit(1)
 
 
 @cli.command()
-def test(ctx: typer.Context, day: Day, part: Annotated[PartArg | None, typer.Argument()] = None):
-    """Check the solution against the sample inputs and answers in `sample_input_answer_dict`."""
+def test(
+    ctx: typer.Context,
+    day: Day,
+    part: Annotated[PartArg | None, typer.Argument()] = None,
+    input_file_name: InputFileName = None,
+):
+    """Check the solution against the sample inputs and answers in solution `samples`."""
     try:
         context = ContextObject.from_context(ctx)
-        TestCommand(context=context, day=day, part=part.to_part() if part else None).run()
+        TestCommand(
+            context=context,
+            day=day,
+            part=part.to_part() if part else None,
+            input_file_name=input_file_name,
+        ).run()
     except Exception as e:
         print(f"failed to test: {e}")
         raise typer.Exit(1)
 
 
 @cli.command()
-def submit(ctx: typer.Context, day: Day, part: PartArg):
+def submit(
+    ctx: typer.Context,
+    day: Day,
+    part: PartArg,
+):
     """Submit solution of given part to AoC."""
     try:
         context = ContextObject.from_context(ctx)

@@ -12,6 +12,7 @@ from utilities.solution.test_sample import Sample
 class TestCommand(CommandBase):
     day: Day
     part: Part | None
+    input_file_name: str | None
     _file_name_truncation_length: int
 
     def __init__(
@@ -19,18 +20,20 @@ class TestCommand(CommandBase):
         context: ContextObject,
         day: Day,
         part: Part | None = None,
+        input_file_name: str | None = None,
         file_name_truncation_length: int = 32,
     ):
         super().__init__(context=context)
         self.day = day
         self.part = part
+        self.input_file_name = input_file_name
         self._file_name_truncation_length = file_name_truncation_length
 
     def run(self) -> None:
         """Run the solution on each sample input and compare with the expected answers."""
         part_text = f", part {self.part}" if self.part else ""
         print(f"AoC-{self.year}, day {self.day}{part_text}: testing sample inputs")
-        samples = self._get_samples()
+        samples = self._get_samples(file_name_filter=self.input_file_name)
         if len(samples) == 0:
             raise ValueError(f"no samples defined for day {self.day}{part_text}")
 
@@ -70,7 +73,10 @@ class TestCommand(CommandBase):
                 failure_count += 1
         return failure_count
 
-    def _get_samples(self) -> Sequence[Sample]:
+    def _get_samples(self, file_name_filter: str | None = None) -> Sequence[Sample]:
         """Return the `samples` declared on the day's Solution class."""
         solution_class = self.get_solution_class(self.day)
-        return getattr(solution_class, "samples", ())
+        samples: Sequence[Sample] = getattr(solution_class, "samples", ())
+        if file_name_filter is None:
+            return samples
+        return [sample for sample in samples if sample.input_file_name == file_name_filter]

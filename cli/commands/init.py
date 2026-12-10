@@ -14,7 +14,11 @@ from cli.utils.context import ContextObject
 class InitCommand(CommandBase):
     day: Day
 
-    def __init__(self, context: ContextObject, day: Day):
+    def __init__(
+        self,
+        context: ContextObject,
+        day: Day,
+    ):
         super().__init__(context=context)
         self.day = day
 
@@ -22,6 +26,11 @@ class InitCommand(CommandBase):
     def solution_dir_path(self) -> Path:
         """Return path to solutions."""
         return self.get_solution_dir_path(self.day)
+
+    @property
+    def solution_input_data_directory_path(self) -> Path:
+        """Return path to solutions."""
+        return self.get_solution_input_data_directory_path(self.day)
 
     def run(self) -> None:
         """Initialize new directory for solving the queried day."""
@@ -33,13 +42,13 @@ class InitCommand(CommandBase):
         if response.status_code != 200:
             raise ValueError(f"unexpected response code: {response.status_code}")
 
-        print(f"writing input data to '{self.solution_dir_path}' ...")
+        print(f"writing input data to '{self.solution_input_data_directory_path}' ...")
         self._store_encrypted_input_data(response.text)
 
     def _render_template(self) -> None:
         """Render template files to new directory."""
         try:
-            self.solution_dir_path.mkdir(parents=True)
+            self.solution_input_data_directory_path.mkdir(parents=True)
         except FileExistsError:
             raise ValueError(f"'{self.solution_dir_path}' already exists, refusing to overwrite") from None
 
@@ -71,6 +80,6 @@ class InitCommand(CommandBase):
 
     def _store_encrypted_input_data(self, input_data: str) -> None:
         """Write input data to file."""
-        input_file_path = self.solution_dir_path / "input.txt"
+        input_file_path = self.solution_input_data_directory_path / "input.txt"
         self.file_client.write(file_path=input_file_path, contents=input_data)
         self.crypt_file_repository.encrypt_file(file_path=input_file_path)

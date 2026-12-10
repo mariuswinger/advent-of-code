@@ -24,9 +24,8 @@ arg "<day>" help="Target day"
 arg "<part>" help="Target part" {
   choices "a" "b"
 }
-flag "--input-file <input-file>" help="Input file to use" default="input.txt"
 '''
-run = 'uv run python main.py --year "${usage_year?}" solve "${usage_day?}" "${usage_part?}" --input-file "${usage_input_file?}"'
+run = 'uv run python main.py --year "${usage_year?}" solve "${usage_day?}" "${usage_part?}"'
 
 [tasks.test]
 description = "Check solution against sample inputs for given day"
@@ -38,8 +37,9 @@ arg "<day>" help="Target day"
 arg "[part]" help="Target part" {
   choices "a" "b"
 }
+flag "-i --input-file <input-file>" help="Only test samples with this input file name"
 '''
-run = 'uv run python main.py --year "${usage_year?}" test "${usage_day?}" ${usage_part:+"$usage_part"}'
+run = 'uv run python main.py --year "${usage_year?}" test "${usage_day?}" ${usage_part:+"$usage_part"} ${usage_input_file:+--input-file "$usage_input_file"}'
 
 [tasks.submit]
 description = "Submit solution for given day and part"

@@ -14,6 +14,7 @@ class CommandBase:
     _context: ContextObject
     file_client: FileClient
     crypt_file_repository: CryptFileRepository
+    _default_input_data_directory_name: str
     _default_input_file_name: str
 
     def __init__(
@@ -21,12 +22,14 @@ class CommandBase:
         context: ContextObject,
         file_client: FileClient | None = None,
         crypt_file_repository: CryptFileRepository | None = None,
+        default_input_data_directory_name: str = "input_data",
         default_input_file_name: str = "input.txt",
     ) -> None:
         self._context = context
         self.file_client = file_client if file_client else FileClient()
         self.crypt_file_repository = crypt_file_repository if crypt_file_repository else get_crypt_file_repository()
         self._default_input_file_name = default_input_file_name
+        self._default_input_data_directory_name = default_input_data_directory_name
 
     @property
     def year(self) -> int:
@@ -36,10 +39,14 @@ class CommandBase:
         """Return path to the directory for the queried day."""
         return self._context.year_directory.get_solution_dir_path(day)
 
+    def get_solution_input_data_directory_path(self, day: Day) -> Path:
+        """Return path to solutions input data."""
+        return self.get_solution_dir_path(day=day) / self._default_input_data_directory_name
+
     def get_input_file_path(self, day: Day, input_file_name: str | None = None) -> Path:
         """Return path to input data."""
         input_file_name = input_file_name if input_file_name else self._default_input_file_name
-        return self.get_solution_dir_path(day) / input_file_name
+        return self.get_solution_input_data_directory_path(day) / input_file_name
 
     def get_solution_class(self, day: Day) -> type[SolutionAbstract]:
         """Return requested solution class."""
