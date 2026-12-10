@@ -3,7 +3,7 @@ from day03.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day03.utils.tree_index import TreeIndex
 from day03.utils.tree_map import TreeMap
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 from utilities.solution.test_sample import Sample
 
 

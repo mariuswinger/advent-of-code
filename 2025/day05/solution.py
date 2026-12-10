@@ -1,7 +1,7 @@
 import numpy as np
 from day05.utils.pantry import IdRange, Pantry
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

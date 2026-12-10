@@ -3,7 +3,7 @@ from typing import NamedTuple
 
 from rich.progress import track
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Operation(Enum):

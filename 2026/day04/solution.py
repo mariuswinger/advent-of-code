@@ -2,7 +2,7 @@ from day04.utils.barcode import Barcode
 from day04.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
 from utilities.solution.test_sample import Sample
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

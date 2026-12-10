@@ -15,7 +15,7 @@ from cli.utils.options.output_file_name import OutputFileName
 from cli.utils.options.run_count import RunCount
 from utilities.solution.part import Part
 from cli.utils.profile_results import PartProfileResults, ProfileResults
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class ProfileCommand(CommandBase):

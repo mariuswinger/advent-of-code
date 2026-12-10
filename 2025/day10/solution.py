@@ -1,7 +1,7 @@
 from day10.utils.machine import Button, Machine, State
 from scipy.optimize import linprog
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

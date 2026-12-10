@@ -1,6 +1,6 @@
 from day11.utils.count_paths import count_paths
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

@@ -1,6 +1,6 @@
 from day07.utils.tachyon_map import TachyonMap
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

@@ -1,7 +1,7 @@
 import numpy as np
 from day02.utils.id_range import IdNumber, IdRange
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

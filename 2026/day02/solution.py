@@ -5,7 +5,7 @@ from day02.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day02.utils.waypoint import WaypointOrder, get_distance_array
 
 from utilities.solution.test_sample import Sample
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

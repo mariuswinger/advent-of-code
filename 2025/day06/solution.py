@@ -3,7 +3,7 @@ from itertools import pairwise
 import numpy as np
 from day06.utils.homework import Problem
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

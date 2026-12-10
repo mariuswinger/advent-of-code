@@ -2,7 +2,7 @@ from collections import defaultdict
 
 from rich.progress import track
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

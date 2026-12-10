@@ -1,5 +1,5 @@
 from day10.utils.height_map import HeightMap
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

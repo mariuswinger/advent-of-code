@@ -3,7 +3,7 @@ from pathlib import Path
 
 from cli.utils.arguments.day import Day
 from cli.utils.context import ContextObject
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class CommandBase:

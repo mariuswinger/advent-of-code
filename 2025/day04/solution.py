@@ -1,6 +1,6 @@
 from day04.utils.paper_roll_map import PaperRollMap
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

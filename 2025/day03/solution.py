@@ -1,6 +1,6 @@
 from day03.utils.battery_bank import BatteryBank
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

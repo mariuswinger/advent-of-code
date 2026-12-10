@@ -7,7 +7,7 @@ from day06.utils.direction import Direction, direction_from_symbol
 from day06.utils.guard import Guard
 from day06.utils.guard_map import GuardMap
 from day06.utils.loop_exception import LoopException
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

@@ -1,6 +1,6 @@
 from day12.utils.garden_map import GardenMap
 from day12.utils.plant_mask_map import PlantMaskMap
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

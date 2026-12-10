@@ -2,7 +2,7 @@ import numpy as np
 from day09.utils.tile_map import TileMap
 from rich.progress import track
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

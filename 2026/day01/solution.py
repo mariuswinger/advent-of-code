@@ -3,7 +3,7 @@ from collections import defaultdict
 import numpy as np
 from day01.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

@@ -3,7 +3,7 @@ from rich.progress import track
 
 from day09.utils.disk_map import DiskMap
 from common.rolling_window import rolling_window
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

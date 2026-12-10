@@ -2,7 +2,7 @@ import re
 from itertools import groupby
 
 from day13.utils.claw_machine import ButtonA, ButtonB, ClawMachine, XYPosition
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

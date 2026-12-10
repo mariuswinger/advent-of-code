@@ -12,7 +12,7 @@ from day05.utils.button_presses import ButtonPresses
 from day05.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
 from utilities.solution.test_sample import Sample
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class Solution(SolutionAbstract):

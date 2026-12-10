@@ -7,7 +7,7 @@ from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
 from utilities.solution.part import Part
-from utilities.solution_abstract import SolutionAbstract
+from utilities.solution.solution_abstract import SolutionAbstract
 
 
 class SubmitCommand(CommandBase):
