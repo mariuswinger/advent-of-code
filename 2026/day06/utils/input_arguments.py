@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from utilities.input_arguments_base import InputArgumentsBase
+from utilities.solution.input_arguments_base import InputArgumentsBase
 
 
 @dataclass(frozen=True)

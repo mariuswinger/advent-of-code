@@ -11,7 +11,7 @@ from day05.utils.button import (
 from day05.utils.button_presses import ButtonPresses
 from day05.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
-from utilities.test_sample import Sample
+from utilities.solution.test_sample import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 

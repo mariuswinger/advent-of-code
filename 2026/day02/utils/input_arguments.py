@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from day02.utils.waypoint import WaypointOrder
 
-from utilities.input_arguments_base import InputArgumentsBase
+from utilities.solution.input_arguments_base import InputArgumentsBase
 
 
 @dataclass(frozen=True)

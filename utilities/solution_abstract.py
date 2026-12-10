@@ -5,8 +5,8 @@ from typing import Any, ClassVar
 
 from utilities.crypt import decrypt_file
 from utilities.file_client import FileClient
-from utilities.part import Part
-from utilities.test_sample import Sample
+from utilities.solution.part import Part
+from utilities.solution.test_sample import Sample
 
 
 class SolutionAbstract(ABC):

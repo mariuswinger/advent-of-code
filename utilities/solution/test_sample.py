@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from utilities.input_arguments_base import InputArgumentsBase
-from utilities.part import Part
+from utilities.solution.input_arguments_base import InputArgumentsBase
+from utilities.solution.part import Part
 
 
 @dataclass(frozen=True)

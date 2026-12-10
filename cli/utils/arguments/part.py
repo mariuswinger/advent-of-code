@@ -1,6 +1,6 @@
 from enum import Enum
 
-from utilities.part import Part
+from utilities.solution.part import Part
 
 
 class PartArg(str, Enum):

@@ -6,7 +6,7 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from utilities.part import Part
+from utilities.solution.part import Part
 from utilities.solution_abstract import SolutionAbstract
 
 

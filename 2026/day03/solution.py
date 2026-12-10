@@ -4,7 +4,7 @@ from day03.utils.tree_index import TreeIndex
 from day03.utils.tree_map import TreeMap
 
 from utilities.solution_abstract import SolutionAbstract
-from utilities.test_sample import Sample
+from utilities.solution.test_sample import Sample
 
 
 class Solution(SolutionAbstract):
