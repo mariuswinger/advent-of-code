@@ -77,6 +77,16 @@ class TestCommand(CommandBase):
         """Return the `samples` declared on the day's Solution class."""
         solution_class = self.get_solution_class(self.day)
         samples: Sequence[Sample] = getattr(solution_class, "samples", ())
+        for sample in samples:
+            self._encrypt_sample_file(sample)
         if file_name_filter is None:
             return samples
         return [sample for sample in samples if sample.input_file_name == file_name_filter]
+
+    def _encrypt_sample_file(self, sample: Sample) -> None:
+        """Create an encrypted copy of any sample file that doesn't have one yet."""
+        sample_file_path = self.get_input_file_path(day=self.day, input_file_name=sample.input_file_name)
+        encrypted_file_path = sample_file_path.with_name(f"{sample_file_path.name}.ENCRYPTED")
+        if sample_file_path.exists() and not encrypted_file_path.exists():
+            print(f"encrypting '{sample.input_file_name}' ...")
+            self.crypt_file_repository.encrypt_file(file_path=sample_file_path)
