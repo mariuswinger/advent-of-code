@@ -4,7 +4,6 @@ from itertools import pairwise
 from day02.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day02.utils.waypoint import WaypointOrder, get_distance_array
 
-from cli.utils.part import Part
 from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
@@ -18,8 +17,7 @@ class Solution(SolutionAbstract):
 
     # expected answers from sample inputs
     samples = [
-        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=23),
-        Sample(input_file_name="sample_input.txt", part=Part.B, expected_answer=103),
+        Sample(input_file_name="sample_input.txt", expected_answer_a=23, expected_answer_b=103),
     ]
 
     program: list[WaypointOrder]

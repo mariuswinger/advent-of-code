@@ -3,8 +3,6 @@ from collections import defaultdict
 import numpy as np
 from day01.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
-from cli.utils.part import Part
-from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 
@@ -16,9 +14,7 @@ class Solution(SolutionAbstract):
     input_arguments_b: InputArgumentsB = InputArgumentsB(count=3)
 
     # expected answers from sample inputs
-    samples = [
-        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=None),
-    ]
+    samples = []
 
     id_list: list[int]
 

@@ -1,7 +1,6 @@
 from day04.utils.barcode import Barcode
 from day04.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
-from cli.utils.part import Part
 from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
@@ -15,8 +14,8 @@ class Solution(SolutionAbstract):
 
     # expected answers from sample inputs
     samples = [
-        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=16),
-        Sample(input_file_name="sample_input_2.txt", part=Part.B, expected_answer=16),
+        Sample(input_file_name="sample_input.txt", expected_answer_a=16),
+        Sample(input_file_name="sample_input_2.txt", expected_answer_b=16),
     ]
 
     barcodes: list[Barcode]

@@ -2,7 +2,6 @@ import numpy as np
 from day06.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day06.utils.light_grid import Edges, LightGrid
 
-from cli.utils.part import Part
 from cli.utils.testing import Sample
 from utilities.solution_abstract import SolutionAbstract
 
@@ -23,12 +22,11 @@ class Solution(SolutionAbstract):
 
     # expected answers from sample inputs
     samples = [
-        Sample(input_file_name="sample_input.txt", part=Part.A, expected_answer=6),
         Sample(
             input_file_name="sample_input.txt",
-            part=Part.B,
-            expected_answer="12,22",
-            arguments=InputArgumentsB(
+            expected_answer_a=6,
+            expected_answer_b="12,22",
+            input_arguments_b=InputArgumentsB(
                 correct_coordinate_map={
                     1: (11, 20),
                     2: (10, 22),
@@ -37,12 +35,11 @@ class Solution(SolutionAbstract):
                 desired_light_id=7,
             ),
         ),
-        Sample(input_file_name="sample_input_2.txt", part=Part.A, expected_answer=13),
         Sample(
             input_file_name="sample_input_2.txt",
-            part=Part.B,
-            expected_answer="10,14",
-            arguments=InputArgumentsB(
+            expected_answer_a=13,
+            expected_answer_b="10,14",
+            input_arguments_b=InputArgumentsB(
                 correct_coordinate_map={
                     1: (7, 15),
                     2: (11, 16),
