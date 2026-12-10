@@ -13,7 +13,7 @@ from cli.utils.options.cut_off_time import CutOffTime
 from cli.utils.options.force_rerun import ForceRerun
 from cli.utils.options.output_file_name import OutputFileName
 from cli.utils.options.run_count import RunCount
-from cli.utils.part import Part
+from utilities.part import Part
 from cli.utils.profile_results import PartProfileResults, ProfileResults
 from utilities.solution_abstract import SolutionAbstract
 

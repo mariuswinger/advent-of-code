@@ -7,7 +7,7 @@ import numpy as np
 
 from cli.utils.arguments.day import Day
 from cli.utils.file_client import FileClient
-from cli.utils.part import Part
+from utilities.part import Part
 
 _prefix = {
     "n": 1e-9,  # nano

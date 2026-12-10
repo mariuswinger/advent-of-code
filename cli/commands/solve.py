@@ -3,7 +3,7 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from cli.utils.part import Part
+from utilities.part import Part
 
 
 class SolveCommand(CommandBase):

@@ -4,7 +4,7 @@ from itertools import pairwise
 from day02.utils.input_arguments import InputArgumentsA, InputArgumentsB
 from day02.utils.waypoint import WaypointOrder, get_distance_array
 
-from cli.utils.testing import Sample
+from utilities.test_sample import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 

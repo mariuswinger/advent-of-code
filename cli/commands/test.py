@@ -5,8 +5,8 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from cli.utils.part import Part
-from cli.utils.testing import Sample
+from utilities.part import Part
+from utilities.test_sample import Sample
 
 
 class TestCommand(CommandBase):

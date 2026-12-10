@@ -1,7 +1,7 @@
 from day04.utils.barcode import Barcode
 from day04.utils.input_arguments import InputArgumentsA, InputArgumentsB
 
-from cli.utils.testing import Sample
+from utilities.test_sample import Sample
 from utilities.solution_abstract import SolutionAbstract
 
 
