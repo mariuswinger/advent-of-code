@@ -2,8 +2,8 @@ from pathlib import Path
 
 from cryptography.fernet import Fernet
 
-from cli.utils.file_client import FileClient
-from cli.utils.get_env import get_env
+from utilities.file_client import FileClient
+from utilities.get_env import get_env
 
 
 def encrypt_bytes(content: bytes) -> bytes:

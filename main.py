@@ -4,7 +4,7 @@ from pathlib import Path
 import typer
 
 from cli.cli import cli
-from cli.utils.get_env import get_env
+from utilities.get_env import get_env
 
 app = typer.Typer(help="Advent of Code CLI", pretty_exceptions_show_locals=False)
 app.add_typer(cli, name="")

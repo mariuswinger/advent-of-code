@@ -10,8 +10,8 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from cli.utils.crypt import encrypt_file
-from cli.utils.file_client import FileClient
+from utilities.crypt import encrypt_file
+from utilities.file_client import FileClient
 
 
 @dataclass

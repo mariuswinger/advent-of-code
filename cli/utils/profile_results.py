@@ -6,7 +6,7 @@ from typing import Any, NamedTuple, Self
 import numpy as np
 
 from cli.utils.arguments.day import Day
-from cli.utils.file_client import FileClient
+from utilities.file_client import FileClient
 from utilities.part import Part
 
 _prefix = {

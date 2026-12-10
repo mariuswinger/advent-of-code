@@ -3,8 +3,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, ClassVar
 
-from cli.utils.crypt import decrypt_file
-from cli.utils.file_client import FileClient
+from utilities.crypt import decrypt_file
+from utilities.file_client import FileClient
 from utilities.part import Part
 from utilities.test_sample import Sample
 
