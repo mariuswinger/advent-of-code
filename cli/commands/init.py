@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from shutil import rmtree
 from string import Template
@@ -10,13 +10,14 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from utilities.crypt import encrypt_file
 from utilities.file_client import FileClient
+from utilities.repository.crypt_file_repository import CryptFileRepository, get_crypt_file_repository
 
 
 @dataclass
 class InitCommand(CommandBase):
     day: Day
+    crypt_file_repository: CryptFileRepository = field(default_factory=get_crypt_file_repository)
 
     @property
     def solution_dir_path(self) -> Path:
@@ -76,4 +77,4 @@ class InitCommand(CommandBase):
         """Write input data to file."""
         input_file_path = self.solution_dir_path / "input.txt"
         FileClient().write(file_path=input_file_path, contents=input_data)
-        encrypt_file(file_path=input_file_path)
+        self.crypt_file_repository.encrypt_file(file_path=input_file_path)
