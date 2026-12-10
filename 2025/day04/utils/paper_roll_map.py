@@ -3,8 +3,8 @@ from itertools import product
 
 import numpy as np
 
-from utilities.map_base import Map2DBase
-from utilities.types import IndexInt2D
+from common.map_base import Map2DBase
+from common.types import IndexInt2D
 
 
 @dataclass

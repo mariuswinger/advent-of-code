@@ -5,8 +5,8 @@ import numpy as np
 from day12.utils.dfs import run_dfs
 from day12.utils.garden_map import GardenMap
 from day12.utils.plant_region import PlantRegionMask
-from utilities.map_base import Map2DBase
-from utilities.types import IndexInt2D
+from common.map_base import Map2DBase
+from common.types import IndexInt2D
 
 
 @dataclass

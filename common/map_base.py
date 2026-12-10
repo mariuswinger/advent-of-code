@@ -3,7 +3,7 @@ from typing import Any
 
 import numpy as np
 
-from utilities.types import IndexInt2D
+from common.types import IndexInt2D
 
 
 @dataclass

@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Self
 
-from utilities.types import Index2D
+from common.types import Index2D
 
 
 @dataclass

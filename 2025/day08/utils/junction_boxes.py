@@ -4,7 +4,7 @@ from typing import Self
 import numpy as np
 from scipy.spatial.distance import pdist, squareform
 
-from utilities.graph import Graph
+from common.graph import Graph
 
 
 @dataclass

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 from day03.utils.tree_index import TreeIndex
 
-from utilities.map_base import Map2DBase
+from common.map_base import Map2DBase
 
 
 @dataclass

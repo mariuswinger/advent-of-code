@@ -1,4 +1,4 @@
-from utilities.types import IndexInt2D
+from common.types import IndexInt2D
 
 
 def run_dfs(start: IndexInt2D, plant_graph: dict[IndexInt2D, set[IndexInt2D]]) -> set[IndexInt2D]:

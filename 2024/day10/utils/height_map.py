@@ -3,8 +3,8 @@ from dataclasses import dataclass
 import numpy as np
 
 from day10.utils.dfs import DepthFirstSearch
-from utilities.map_base import Map2DBase
-from utilities.types import IndexInt2D
+from common.map_base import Map2DBase
+from common.types import IndexInt2D
 
 type TrailGraph = dict[IndexInt2D, list[IndexInt2D]]
 

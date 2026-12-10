@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from utilities.map_base import Map2DBase
+from common.map_base import Map2DBase
 
 
 @dataclass

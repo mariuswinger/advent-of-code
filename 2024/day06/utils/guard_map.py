@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from day06.utils.guard import Guard, step_guard
-from utilities.map_base import Map2DBase
+from common.map_base import Map2DBase
 
 
 @dataclass

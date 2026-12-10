@@ -1,4 +1,4 @@
-from utilities.types import IndexInt2D
+from common.types import IndexInt2D
 
 
 def get_valid_neighbour_indices(row: int, col: int, max_row: int, max_col: int) -> set[IndexInt2D]:
