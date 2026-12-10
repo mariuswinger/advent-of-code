@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, ClassVar
 
-from utilities.file_client import FileClient
+from utilities.repository.client.file_client import FileClient
 from utilities.repository.crypt_file_repository import get_crypt_file_repository
 from utilities.solution.part import Part
 from utilities.solution.test_sample import Sample

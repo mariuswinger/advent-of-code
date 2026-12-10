@@ -2,7 +2,7 @@ from pathlib import Path
 
 from cryptography.fernet import Fernet
 
-from utilities.file_client import FileClient
+from utilities.repository.client.file_client import FileClient
 from utilities.get_env import get_env
 
 

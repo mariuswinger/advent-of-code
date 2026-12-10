@@ -10,7 +10,7 @@ from rich import print
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from utilities.file_client import FileClient
+from utilities.repository.client.file_client import FileClient
 from utilities.repository.crypt_file_repository import CryptFileRepository, get_crypt_file_repository
 
 

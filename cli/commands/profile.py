@@ -8,7 +8,7 @@ from rich.table import Column, Table
 from cli.utils.arguments.day import Day
 from cli.utils.command_base import CommandBase
 from cli.utils.context import ContextObject
-from utilities.file_client import FileClient
+from utilities.repository.client.file_client import FileClient
 from cli.utils.options.cut_off_time import CutOffTime
 from cli.utils.options.force_rerun import ForceRerun
 from cli.utils.options.output_file_name import OutputFileName
