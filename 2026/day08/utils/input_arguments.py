@@ -5,8 +5,7 @@ from utilities.solution.input_arguments_base import InputArgumentsBase
 
 @dataclass(frozen=True)
 class InputArgumentsA(InputArgumentsBase):
-    # foo: str
-    pass
+    start_offset: int
 
 
 @dataclass(frozen=True)
