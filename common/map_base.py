@@ -56,3 +56,10 @@ class Map2DBase:
             (min(row + 1, self.width - 1), col),
             (row, min(col + 1, self.height - 1)),
         }.difference({(row, col)})
+
+    def display(self, max_width: int = 20) -> None:
+        """Display 2D map."""
+        if self.width // 2 > max_width:
+            print(f"\n{self.values}")
+        for row in self.values:
+            print(" ".join(row))

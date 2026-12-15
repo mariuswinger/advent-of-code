@@ -32,12 +32,6 @@ class TreeMap(Map2DBase):
             return False
         return True
 
-    def display(self) -> None:
-        if max(self.shape) > 10:
-            print(f"\n{self.values}")
-        for row in self.values:
-            print(" ".join(row))
-
     def display_index(self, index: TreeIndex) -> None:
         if max(self.shape) > 10:
             print("values too large to display")
