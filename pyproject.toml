@@ -14,6 +14,11 @@ dependencies = [
   "typer>=0.15.1",
 ]
 
+[dependency-groups]
+dev = [
+  "basedpyright==1.39.8",
+]
+
 [tool.ruff]
 # Allow lines to be as long as 120.
 line-length = 120
