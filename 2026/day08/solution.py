@@ -43,7 +43,4 @@ class Solution(SolutionAbstract):
             length=self.password_seed.length,
         )
         password_generator = PasswordGenerator(seed=updated_password_seed)
-        # inds = list(updated_password_seed.password_indices)
-        # print(updated_password_seed.get_character(index=inds[0]))
-        # return ""
         return password_generator.generate_password()
