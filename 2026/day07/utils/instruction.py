@@ -1,5 +1,8 @@
-from dataclasses import dataclass
+from collections.abc import Iterator
+from dataclasses import dataclass, field
 from typing import Protocol
+
+from day07.utils.locations import LocationIndices
 
 
 @dataclass
@@ -43,3 +46,42 @@ class BetweenCoordinateInstruction(Instruction):
         x = (location_1_coordinates[0] + location_2_coordinates[0]) // 2
         y = (location_1_coordinates[1] + location_2_coordinates[1]) // 2
         return x, y
+
+
+@dataclass
+class Instructions:
+    instructions: list[tuple[str, Instruction]] = field(default_factory=list)
+    location_indices: LocationIndices = field(default_factory=LocationIndices)
+
+    def __iter__(self) -> Iterator[tuple[str, Instruction]]:
+        return iter(self.instructions)
+
+    def add(self, location: str, instruction: Instruction) -> None:
+        self.instructions.append((location, instruction))
+        match instruction:
+            case CoordinateInstruction():
+                pass
+            case RelativeCoordinateInstruction():
+                self.location_indices.add(location=instruction.location)
+            case BetweenCoordinateInstruction():
+                self.location_indices.add(location=instruction.location_1)
+                self.location_indices.add(location=instruction.location_2)
+
+    def get_index(self, location: str) -> int:
+        """Return index of given location."""
+        return self.location_indices[location]
+
+    @property
+    def location_count(self) -> int:
+        """Return number of unique locations."""
+        return len(self.location_indices)
+
+    def to_dict(self) -> dict[str, list[Instruction]]:
+        """Convert instruction tuple to dictionary."""
+        out = {}
+        for location, instruction in self:
+            if location not in out:
+                out[location] = [instruction]
+            else:
+                out[location].append(instruction)
+        return out

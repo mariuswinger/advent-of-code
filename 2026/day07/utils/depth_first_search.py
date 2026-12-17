@@ -7,13 +7,13 @@ from day07.utils.instruction import (
 
 
 class DepthFirstSearch:
-    directions: dict[str, Instruction]
-    _discovered: set[str]
+    instructions: dict[str, list[Instruction]]
+    _discovered_locations: set[str]
     _coordinates: dict[str, tuple[int, int]]
 
-    def __init__(self, directions: dict[str, Instruction]) -> None:
-        self.directions = directions
-        self._discovered = set({})
+    def __init__(self, instructions: dict[str, list[Instruction]]) -> None:
+        self.instructions = instructions
+        self._discovered_locations = set({})
         self._coordinates = {}
 
     @property
@@ -27,17 +27,17 @@ class DepthFirstSearch:
 
     def _main(self, key: str) -> None:
         """Recursive main loop of DFS."""
-        self._discovered.add(key)
-        for child in self.directions[key].list_children():
-            if child in self._discovered:
-                continue
-            self._main(key=child)
+        self._discovered_locations.add(key)
+        for instruction in self.instructions[key]:
+            for child in instruction.list_children():
+                if child in self._discovered_locations:
+                    continue
+                self._main(key=child)
 
-        # update coordinates before returning
-        self._update_coordinates(key=key)
+            # update coordinates before returning
+            self._update_coordinates(key=key, instruction=instruction)
 
-    def _update_coordinates(self, key: str) -> None:
-        instruction = self.directions[key]
+    def _update_coordinates(self, key: str, instruction: Instruction) -> None:
         if isinstance(instruction, RelativeCoordinateInstruction):
             self._coordinates[key] = instruction.get_coordinates(self._coordinates[instruction.location])
         elif isinstance(instruction, BetweenCoordinateInstruction):

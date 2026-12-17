@@ -10,4 +10,4 @@ class InputArgumentsA(InputArgumentsBase):
 
 @dataclass(frozen=True)
 class InputArgumentsB(InputArgumentsA):
-    pass
+    shovel_location: str
